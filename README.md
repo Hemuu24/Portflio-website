@@ -1,6 +1,6 @@
 # Hemanth Narayana Gangula — Portfolio
 
-A minimal responsive portfolio with an original SVG arc reactor, subtle blur reveals, text decoding, project artwork, experience, skills, and contact links.
+A minimal responsive portfolio with an original arc reactor, subtle scroll reveals, text decoding, project artwork, experience, skills, and contact links.
 
 ## Run locally
 
@@ -18,11 +18,11 @@ Push updates to the existing repository's main branch. See [DEPLOYMENT.md](DEPLO
 
 ## Edit
 
-- `index.html`: all content, links, metadata, and the SVG reactor.
+- `index.html`: all content, links, metadata, and the reactor markup.
 - `style.css`: colors, layout, responsive breakpoints, and animations.
 - `script.js`: scroll reveals, navigation highlights, text decoding, and clipboard behavior.
 
-DM Sans and Space Grotesk are served locally; system fonts are used if unavailable. All content and navigation work without JavaScript. Animations honor the device's reduced-motion preference. The reactor is vector artwork and needs no WebGL or video download.
+DM Sans and Space Grotesk are served locally; system fonts are used if unavailable. All content and navigation work without JavaScript. Animations honor the device's reduced-motion preference. The original reactor artwork is pre-rendered as responsive WebP. CSS animates the light and pointer tilt over the artwork.
 
 ## Design references
 
@@ -30,4 +30,4 @@ The supplied [Sahil Kumar portfolio](https://codewsahil.vercel.app/) informed th
 
 Mystical Tower has an expandable explanation because no live URL was provided. Add a live link when available. TripSage and Secure Multi-Image Steganography use actual homepage screenshots in `assets/`; replace these files when the projects change. Mystical Tower retains conceptual artwork.
 
-Body copy uses an 18px reading size, with larger navigation, labels, and controls on mobile as well as desktop. The reactor uses separated CSS 3D layers, metallic rims, a recessed core, and restrained pointer tilt; touch and reduced-motion visitors see the static perspective.
+Body copy uses an 18px reading size, with larger navigation, labels, and controls on mobile as well as desktop. The artwork retains the metallic rims and recessed core. Touch devices use the fixed perspective, and reduced-motion users see a steady reactor.
