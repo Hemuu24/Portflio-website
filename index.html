@@ -42,15 +42,33 @@
   <main id="main">
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="hero-art" aria-hidden="true">
-        <div class="reactor-assembly">
-          <img class="reactor-image" src="/assets/reactor-small.webp"
-            srcset="/assets/reactor-small.webp 610w, /assets/reactor.webp 1220w"
-            sizes="(max-width: 760px) 410px, (max-width: 1050px) 510px, 610px"
-            alt="" width="610" height="610" fetchpriority="high">
-          <span class="reactor-core-glow"></span>
-          <span class="reactor-energy"></span>
-          <span class="reactor-energy reactor-energy-tail"></span>
-        </div>
+        <div class="reactor-aura"></div>
+        <div class="reactor-assembly"><div class="reactor-chassis"></div><div class="reactor-rim rear-rim"></div><svg class="reactor" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs><clipPath id="triangle-band"><path clip-rule="evenodd" d="M217 250H383L300 394Z M239 263H361L300 368Z"/></clipPath><linearGradient id="energy-stream" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#43d7ff" stop-opacity="0"/><stop offset=".48" stop-color="#f4ffff" stop-opacity=".95"/><stop offset=".58" stop-color="#a1ffff" stop-opacity=".8"/><stop offset="1" stop-color="#43d7ff" stop-opacity="0"/></linearGradient>
+            <radialGradient id="recess"><stop offset=".55" stop-color="#061114"/><stop offset=".82" stop-color="#122e36"/><stop offset=".94" stop-color="#03080c"/><stop offset="1" stop-color="#385761"/></radialGradient><linearGradient id="bevel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9d7dd"/><stop offset=".25" stop-color="#45616a"/><stop offset=".5" stop-color="#0b161b"/><stop offset=".8" stop-color="#456b76"/><stop offset="1" stop-color="#13232a"/></linearGradient><radialGradient id="core"><stop stop-color="#f0ffff"/><stop offset=".32" stop-color="#9ff9fa"/><stop offset=".68" stop-color="#36bac7"/><stop offset="1" stop-color="#092b32"/></radialGradient>
+            <linearGradient id="metal" x1="70" y1="60" x2="500" y2="550" gradientUnits="userSpaceOnUse"><stop stop-color="#0c1619"/><stop offset=".32" stop-color="#51727a"/><stop offset=".48" stop-color="#101d22"/><stop offset=".76" stop-color="#37545d"/><stop offset="1" stop-color="#0a1418"/></linearGradient>
+            <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="7"/></filter>
+            <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
+            <g id="coil"><path d="M276 93L278 143Q300 132 322 143L324 93Z" fill="url(#metal)" stroke="#55747b" stroke-width="1.5"/><path d="M282 100H318M282 107H318M282 114H318M283 121H317M283 128H317" stroke="#81a9ae" stroke-opacity=".45" stroke-width="2"/><path d="M286 147L288 174H312L314 147" fill="#07272e" stroke="#66d8e1" stroke-width="2"/></g>
+          </defs>
+          <g class="orbit"><circle cx="300" cy="300" r="282" stroke="#6a9b9e" stroke-opacity=".13"/><circle cx="300" cy="300" r="267" stroke="#6a9b9e" stroke-opacity=".12" stroke-dasharray="2 16"/><path d="M300 11V27M300 573V589M11 300H27M573 300H589" stroke="#7ed8db" stroke-opacity=".4"/></g>
+          <circle cx="306" cy="314" r="230" fill="#020608" stroke="#03080a" stroke-width="18"/><circle cx="300" cy="300" r="232" fill="#080f12" stroke="url(#bevel)" stroke-width="12"/><circle cx="300" cy="300" r="222" stroke="#02080b" stroke-width="7"/><circle cx="300" cy="300" r="218" stroke="#63838b" stroke-width="2"/>
+          <circle cx="300" cy="300" r="214" stroke="#72ecf3" stroke-opacity=".6" stroke-width="2"/>
+          <circle cx="300" cy="300" r="187" stroke="#50cbd8" stroke-width="36" opacity=".16" filter="url(#glow)"/>
+          <circle cx="300" cy="300" r="186" stroke="#7beef4" stroke-width="23" stroke-dasharray="72 25"/>
+          <circle cx="300" cy="300" r="186" stroke="#d0ffff" stroke-width="12" stroke-dasharray="72 25" opacity=".9" filter="url(#softGlow)"/>
+          <g><use href="#coil"/><use href="#coil" transform="rotate(30 300 300)"/><use href="#coil" transform="rotate(60 300 300)"/><use href="#coil" transform="rotate(90 300 300)"/><use href="#coil" transform="rotate(120 300 300)"/><use href="#coil" transform="rotate(150 300 300)"/><use href="#coil" transform="rotate(180 300 300)"/><use href="#coil" transform="rotate(210 300 300)"/><use href="#coil" transform="rotate(240 300 300)"/><use href="#coil" transform="rotate(270 300 300)"/><use href="#coil" transform="rotate(300 300 300)"/><use href="#coil" transform="rotate(330 300 300)"/></g>
+          <circle cx="303" cy="309" r="151" fill="#020709"/><circle cx="300" cy="300" r="145" fill="url(#recess)" stroke="url(#bevel)" stroke-width="12"/><circle cx="300" cy="300" r="133" stroke="#020709" stroke-width="9"/>
+          <circle cx="300" cy="300" r="129" stroke="#87faff" stroke-width="3"/>
+          <circle class="inner-ring" cx="300" cy="300" r="115" stroke="#448895" stroke-width="7" stroke-dasharray="2 9"/>
+          <circle cx="300" cy="300" r="98" fill="url(#core)" opacity=".85"/>
+          <circle class="core-light" cx="300" cy="300" r="82" fill="#a0faff" opacity=".4" filter="url(#glow)"/>
+          <path d="M217 250H383L300 394Z" fill="#10252c" stroke="#8bdee5" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M239 263H361L300 368Z" fill="url(#core)" stroke="#d1ffff" stroke-width="3" stroke-linejoin="round"/>
+          <g clip-path="url(#triangle-band)"><path class="triangle-flow triangle-flow-halo" d="M228 256.5H372L300 381Z" pathLength="100" fill="none" stroke="#64efff" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="20 80" filter="url(#glow)"/><path class="triangle-flow triangle-flow-tail" d="M228 256.5H372L300 381Z" pathLength="100" fill="none" stroke="#68ecff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="17 83"/><path class="triangle-flow triangle-flow-head" d="M228 256.5H372L300 381Z" pathLength="100" fill="none" stroke="#efffff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 95"/></g>
+          <g fill="#93b9be"><circle cx="300" cy="80" r="3"/><circle cx="300" cy="520" r="3"/><circle cx="80" cy="300" r="3"/><circle cx="520" cy="300" r="3"/></g>
+        </svg><div class="reactor-rim front-rim"></div><div class="reactor-glint"></div></div>
+        <span class="reactor-caption">A LITTLE STARK ENERGY.</span>
       </div>
       <div class="hero-copy">
         <p class="eyebrow intro"><span class="status-dot"></span> FULL-STACK DEVELOPER & AI BUILDER</p>

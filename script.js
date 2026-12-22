@@ -75,35 +75,65 @@ copyButton.addEventListener('click', async () => {
 });
 document.querySelector('#year').textContent = new Date().getFullYear();
 
-// Batch pointer work to one update per frame and keep touch scrolling clear.
+// Keep the layered reactor still for touch devices and reduced-motion users.
 const hero = document.querySelector('.hero');
-const art = document.querySelector('.hero-art');
 const assembly = document.querySelector('.reactor-assembly');
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 let tiltFrame;
-let pointerX;
-let pointerY;
 hero.addEventListener('pointermove', event => {
-  if (!finePointer.matches || event.pointerType === 'touch' || assembly.classList.contains('mechanism-paused')) return;
-  pointerX = event.clientX;
-  pointerY = event.clientY;
-  if (tiltFrame !== undefined) return;
+  if (reducedMotion.matches || !finePointer.matches || assembly.classList.contains('mechanism-paused')) return;
+  cancelAnimationFrame(tiltFrame);
+  const bounds = hero.getBoundingClientRect();
+  const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+  const y = (event.clientY - bounds.top) / bounds.height - 0.5;
   tiltFrame = requestAnimationFrame(() => {
-    tiltFrame = undefined;
-    const bounds = hero.getBoundingClientRect();
-    const x = (pointerX - bounds.left) / bounds.width - 0.5;
-    const y = (pointerY - bounds.top) / bounds.height - 0.5;
-    assembly.style.setProperty('--tilt-x', `${-y * 5}deg`);
-    assembly.style.setProperty('--tilt-y', `${x * 7}deg`);
+    assembly.style.setProperty('--tilt-x', `${-y * 8}deg`);
+    assembly.style.setProperty('--tilt-y', `${x * 10}deg`);
   });
-}, { passive: true });
+});
 function resetReactorTilt() {
   cancelAnimationFrame(tiltFrame);
-  tiltFrame = undefined;
   assembly.style.removeProperty('--tilt-x');
   assembly.style.removeProperty('--tilt-y');
 }
 hero.addEventListener('pointerleave', resetReactorTilt);
+reducedMotion.addEventListener('change', resetReactorTilt);
+
+// Mechanical layers sit on separate CSS 3D planes, rather than one flat image.
+const svgNamespace = 'http://www.w3.org/2000/svg';
+function gearTeeth(radius, count, width, height, fill) {
+  return Array.from({ length: count }, (_, index) =>
+    `<rect x="${300 - width / 2}" y="${300 - radius - height / 2}" width="${width}" height="${height}" rx="1.5" fill="${fill}" stroke="#85aeb7" stroke-width=".6" transform="rotate(${index * 360 / count} 300 300)"/>`
+  ).join('');
+}
+function mechanicalPlane(className, markup) {
+  const plane = document.createElementNS(svgNamespace, 'svg');
+  plane.setAttribute('viewBox', '0 0 600 600');
+  plane.setAttribute('fill', 'none');
+  plane.setAttribute('class', `mechanical-plane ${className}`);
+  plane.innerHTML = markup;
+  assembly.append(plane);
+}
+mechanicalPlane('gear-plane', `
+  <g class="drive-gear">
+    <circle cx="300" cy="300" r="239" stroke="#020609" stroke-width="18"/>
+    ${gearTeeth(239, 72, 9, 17, '#36505c')}
+    <circle cx="300" cy="300" r="232" stroke="#7babb5" stroke-width="2"/>
+    <circle cx="300" cy="300" r="245" stroke="#467680" stroke-width="1"/>
+  </g>
+  <g class="counter-gear">
+    ${gearTeeth(150, 48, 7, 13, '#63808a')}
+    <circle cx="300" cy="300" r="145" stroke="#051018" stroke-width="8"/>
+    <circle cx="300" cy="300" r="141" stroke="#6eabb8" stroke-width="2"/>
+  </g>`);
+
+mechanicalPlane('core-plane', `
+  <g class="core-cage">
+    <circle cx="300" cy="300" r="106" stroke="#0a1820" stroke-width="9"/>
+    <circle cx="300" cy="300" r="107" stroke="#c0faff" stroke-width="2" stroke-dasharray="47 65"/>
+    ${Array.from({ length: 3 }, (_, index) => `<path d="M276 199L300 213L324 199" stroke="#9bd4dd" stroke-width="4" transform="rotate(${index * 120} 300 300)"/>`).join('')}
+  </g>`);
+document.querySelector('.reactor use[href="#coil"]').parentElement.classList.add('coil-carousel');
 
 const motionButton = document.createElement('button');
 motionButton.type = 'button';
@@ -114,20 +144,19 @@ hero.append(motionButton);
 let userPaused = false;
 let heroVisible = true;
 function updateReactorMotion() {
-  const paused = userPaused || !heroVisible || document.hidden || reducedMotion.matches;
-  assembly.classList.toggle('mechanism-paused', paused);
+  assembly.classList.toggle('mechanism-paused', userPaused || !heroVisible || document.hidden || reducedMotion.matches);
   motionButton.hidden = reducedMotion.matches;
   motionButton.textContent = userPaused ? 'Resume reactor' : 'Pause reactor';
   motionButton.setAttribute('aria-pressed', String(userPaused));
-  if (paused) resetReactorTilt();
+  if (userPaused) resetReactorTilt();
 }
 motionButton.addEventListener('click', () => { userPaused = !userPaused; updateReactorMotion(); });
 document.addEventListener('visibilitychange', updateReactorMotion);
 reducedMotion.addEventListener('change', updateReactorMotion);
 if ('IntersectionObserver' in window) {
   new IntersectionObserver(entries => {
-    heroVisible = entries[0].intersectionRatio >= 0.12;
+    heroVisible = entries[0].isIntersecting;
     updateReactorMotion();
-  }, { threshold: 0.12 }).observe(art);
+  }).observe(hero);
 }
 updateReactorMotion();
