@@ -6,6 +6,7 @@ const files = new Map([
   ['/style.css', ['style.css', 'text/css; charset=utf-8']],
   ['/script.js', ['script.js', 'text/javascript; charset=utf-8']],
   ['/favicon.svg', ['favicon.svg', 'image/svg+xml']],
+  ...['dm-sans', 'space-grotesk'].map(name => [`/assets/fonts/${name}/${name}.woff2`, [`assets/fonts/${name}/${name}.woff2`, 'font/woff2']]),
   ['/assets/social-preview.jpg', ['assets/social-preview.jpg', 'image/jpeg']],
   ['/assets/tripsage-home.jpg', ['assets/tripsage-home.jpg', 'image/jpeg']],
   ['/assets/secure-image-home.jpg', ['assets/secure-image-home.jpg', 'image/jpeg']],

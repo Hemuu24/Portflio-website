@@ -31,11 +31,13 @@ if ('IntersectionObserver' in window) {
 
 document.querySelectorAll('.section-label>span:first-child').forEach(label => {
   const original = label.textContent;
-  label.setAttribute('aria-label', original);
+  const accessible = document.createElement('span');
+  accessible.className = 'visually-hidden';
+  accessible.textContent = original;
   const visual = document.createElement('span');
   visual.setAttribute('aria-hidden', 'true');
   visual.textContent = original;
-  label.replaceChildren(visual);
+  label.replaceChildren(accessible, visual);
   let timer;
   label.addEventListener('pointerenter', () => {
     if (reducedMotion.matches || timer) return;

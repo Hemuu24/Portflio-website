@@ -22,7 +22,7 @@ Push updates to the existing repository's main branch. See [DEPLOYMENT.md](DEPLO
 - `style.css`: colors, layout, responsive breakpoints, and animations.
 - `script.js`: scroll reveals, navigation highlights, text decoding, and clipboard behavior.
 
-Google Fonts provides DM Sans and Space Grotesk; system fonts are used if unavailable. All content and navigation work without JavaScript. Animations honor the device's reduced-motion preference. The reactor is vector artwork and needs no WebGL or video download.
+DM Sans and Space Grotesk are served locally; system fonts are used if unavailable. All content and navigation work without JavaScript. Animations honor the device's reduced-motion preference. The reactor is vector artwork and needs no WebGL or video download.
 
 ## Design references
 
