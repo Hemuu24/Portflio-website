@@ -1,6 +1,6 @@
 # Arc-reactor portfolio deployment
 
-The production target is **https://hemanthnarayana.me/**. The existing project on Vercel Hobby is `hemanthnarayana` in `hemanths-projects-ab6c86ba`. It deploys `main` from [Hemuu24/Portflio-website](https://github.com/Hemuu24/Portflio-website). Vercel uses `npm run build` and serves `dist`. The portfolio is static with email contact links; there are no runtime secrets or services. The existing Vercel alias is https://hemanthnarayana.vercel.app/.
+The primary production URL is **https://hemanthnarayana.me/**. The existing project on Vercel Hobby is `hemanthnarayana` in `hemanths-projects-ab6c86ba`. It deploys `main` from [Hemuu24/Portflio-website](https://github.com/Hemuu24/Portflio-website). Vercel uses `npm run build` and serves `dist`. The portfolio is static with email contact links; there are no runtime secrets or services. The existing Vercel alias is https://hemanthnarayana.vercel.app/.
 
 ## Build and updates
 
@@ -22,7 +22,7 @@ In **Domain List → Manage → Advanced DNS → Host Records**, use the followi
 
 The project is configured for a 308 redirect from www to the apex. Vercel issues certificates after DNS validation. The cutover replaces the old GitHub Pages site and retires its former pharmacy demo URL at `/WadCasestudyy/`.
 
-After Vercel reports both names configured and HTTPS is valid, set the Production environment variable `SITE_ORIGIN` to `https://hemanthnarayana.me` without a trailing slash, then redeploy. The build uses that origin for canonical and social metadata, Person data, sitemap and robots. The default is the Vercel alias while DNS is pending.
+After Vercel reports both names configured and HTTPS is valid, set the Production environment variable `SITE_ORIGIN` to `https://hemanthnarayana.me` without a trailing slash, then redeploy. The build uses that origin for canonical and social metadata, Person data, sitemap and robots. Local builds use the Vercel alias by default. Both custom hostnames have valid HTTPS certificates.
 
 ```powershell
 npx vercel domains verify hemanthnarayana.me --scope hemanths-projects-ab6c86ba
