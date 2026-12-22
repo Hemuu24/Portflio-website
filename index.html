@@ -4,40 +4,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <title>Hemanth Narayana Gangula | Software Developer Portfolio</title>
+    <meta name="description" content="Explore Hemanth Narayana Gangula’s software projects, skills, education and internship experience in full-stack development, app design and machine learning.">
+    <link rel="canonical" href="https://hemanthnarayana.vercel.app/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Hemanth Narayana Gangula | Software Developer Portfolio">
+    <meta property="og:description" content="Projects, skills and experience in full-stack development, app design and machine learning.">
+    <meta property="og:url" content="https://hemanthnarayana.vercel.app/">
+    <meta property="og:image" content="https://hemanthnarayana.vercel.app/main.jpg">
+    <meta property="og:image:alt" content="Hemanth’s portfolio profile image">
+    <meta property="og:image:width" content="800">
+    <meta property="og:image:height" content="800">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="/images/profile.webp" type="image/webp">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Hemanth Narayana Gangula",
+        "url": "https://hemanthnarayana.vercel.app/",
+        "image": "https://hemanthnarayana.vercel.app/main.jpg",
+        "sameAs": [
+            "https://github.com/Hemuu24",
+            "https://www.linkedin.com/in/hemanth-narayana-gangula-ba073a326/"
+        ]
+    }
+    </script>
     <link rel="stylesheet" href="style.css">
-    <title>Portfolio Website</title>
+    <script defer src="/script.js"></script>
 </head>
 <body class="dark-theme">
+    <a class="skip-link" href="#main">Skip to content</a>
     <header>
-        <a href="#" class="logo">Hemanth</a>
-        <nav>
-            <a href="#" class="active">Home</a>
+        <a href="#home" class="logo">Hemanth</a>
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+        <nav id="navigation" aria-label="Main">
+            <a href="#home" class="active">Home</a>
             <a href="#skills">Skills</a>
             <a href="#education">Education</a>
             <a href="#experience">Experience</a>
             <a href="#contact">Contact</a>
         </nav>
         <div class="theme-toggle">
-            <input type="radio" id="light-theme" name="theme">
+            <input type="radio" aria-label="Light theme" id="light-theme" name="theme">
             <label for="light-theme" class="light-label">☀️</label>
-            <input type="radio" id="dark-theme" name="theme" checked>
+            <input type="radio" aria-label="Dark theme" id="dark-theme" name="theme" checked>
             <label for="dark-theme" class="dark-label">🌙</label>
         </div>
     </header>
-    <section class="home">
+    <main id="main">
+    <section class="home" id="home">
         <div class="home-img">
-            <img src="main.jpg" alt="">
+            <img src="images/profile.webp" width="800" height="800" alt="Hemanth’s portfolio profile image" fetchpriority="high">
         </div>
         <div class="home-content">
             <h1>Hi, It's <span>Hemanth</span></h1>
-            <h3 class="typing-text"><span class="static">I'm a </span><span class="dynamic"></span></h3>
+            <p class="typing-text" aria-label="I'm a software developer"><span class="static">I'm a </span><span class="dynamic">Software Developer</span></p>
             <p> I am a final-year Computer Science undergraduate at GITAM University. Passionate about technology and innovation, I enjoy exploring areas like full-stack development, app design, and machine learning. I'm dedicated to building impactful projects and continuously expanding my skill set to tackle real-world challenges..</p>
             <div class="social-icons">
-                <a href="https://www.linkedin.com/in/hemanth-narayana-gangula-ba073a326/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="https://github.com/Hemuu24" target="_blank"><i class="fa-brands fa-github"></i></a>
-                <a href="https://x.com/Hemanthxd24" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
-                <a href="https://www.instagram.com/hemuuuuxd/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/in/hemanth-narayana-gangula-ba073a326/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#linkedin"/></svg></a>
+                <a href="https://github.com/Hemuu24" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#github"/></svg></a>
+                <a href="https://x.com/Hemanthxd24" target="_blank" rel="noopener noreferrer" aria-label="X"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#x-twitter"/></svg></a>
+                <a href="https://www.instagram.com/hemuuuuxd/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#instagram"/></svg></a>
             </div>
             <a href="#contact" class="btn">Contact me</a>
         </div>
@@ -83,8 +111,8 @@
             <div class="experience-box">
                 <div class="experience-content">
                     <div class="content">
-                        <img src="images/Screenshot (4).png" alt="Company Logo" class="experience-image" />
-                        <div class="year"><i class="fas fa-calendar"></i> April 2025 - May 2025</div>
+                        <img src="images/sfa.webp" width="1200" height="683" alt="SFA help desk project" loading="lazy" decoding="async" class="experience-image" />
+                        <div class="year"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#calendar"/></svg> April 2025 - May 2025</div>
                         <h3>Intern - Hindustan Coca-Cola Beverages Pvt. Ltd.</h3>
                         <p>Visakhapatnam, Andhra Pradesh</p>
                         <ul>
@@ -103,7 +131,7 @@
         <h2 class="heading">My <span>Projects</span></h2>
         <div class="projects-container">
             <div class="project-box">
-                <img src="images/Screenshot (8).png" alt="Project Screenshot" class="project-image" />
+                <img src="images/mystical-tower.webp" width="1200" height="549" alt="Mystical Tower game" loading="lazy" decoding="async" class="project-image" />
                 <h3>Mystical Tower: AI Chatbot Puzzle Game</h3>
                 <p class="tech-stack">Python, Flask, JavaScript, HTML/CSS</p>
                 <p class="date">March 2025</p>
@@ -112,11 +140,11 @@
                     <li>Implemented Depth-Limited Search for intelligent hints, Random Restart Hill Climbing for difficulty optimization</li>
                     <li>Built a responsive frontend with HTML, CSS, JavaScript, featuring an intuitive chat interface</li>
                 </ul>
-                <a href="https://github.com/Hemuu24/Chatbot-Type-Puzzle-Game" class="btn">View on GitHub</a>
+                <a href="https://github.com/Hemuu24/Chatbot-Puzzle-Game" class="btn">View on GitHub</a>
             </div>
 
             <div class="project-box">
-                <img src="images/Screenshot (9).png" alt="Project Screenshot" class="project-image" />
+                <img src="images/e-pharmacy.webp" width="1200" height="681" alt="Futuristic Medicine e-pharmacy" loading="lazy" decoding="async" class="project-image" />
                 <h3>Futuristic Medicine E-Pharmacy</h3>
                 <p class="tech-stack">HTML, CSS, JavaScript</p>
                 <p class="date">2024</p>
@@ -141,7 +169,7 @@
             </div>
 
             <div class="project-box">
-                <img src="images/Screenshot (10).png" alt="Project Screenshot" class="project-image" />
+                <img src="images/amour.webp" width="1200" height="675" alt="Amour app prototype" loading="lazy" decoding="async" class="project-image" />
                 <h3>Amour – College Dating App</h3>
                 <p class="tech-stack">Figma Prototype</p>
                 <p class="date">November 2024</p>
@@ -162,8 +190,8 @@
             <div class="education-box">
                 <div class="education-content">
                     <div class="content">
-                        <img src="images/MB2bRdmb_400x400.jpg" alt="Certificate or College Logo" class="education-image" />
-                        <div class="year"><i class="fas fa-calendar"></i> 2022 - 2026</div>
+                        <img src="images/MB2bRdmb_400x400.jpg" width="48" height="48" alt="GITAM" loading="lazy" decoding="async" class="education-image" />
+                        <div class="year"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#calendar"/></svg> 2022 - 2026</div>
                         <h3>Bachelor of Technology in Computer Science and Engineering</h3>
                         <p>Gandhi Institute of Technology and Management</p>
                         <p>Visakhapatnam, Andhra Pradesh</p>
@@ -171,8 +199,8 @@
                 </div>
                 <div class="education-content">
                     <div class="content">
-                        <img src="images/images.jpg" alt="Certificate or College Logo" class="education-image" />
-                        <div class="year"><i class="fas fa-calendar"></i> 2020 - 2022</div>
+                        <img src="images/images.jpg" width="48" height="48" alt="Sri Chaitanya Bhaskar Bhavan" loading="lazy" decoding="async" class="education-image" />
+                        <div class="year"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#calendar"/></svg> 2020 - 2022</div>
                         <h3>Intermediate Education </h3>
                         <p>Sri Chaitanya Bhaskar Bhavan</p>
                         <p>Hyderabad, Telangana</p>
@@ -188,84 +216,18 @@
         <div class="contact-container">
             <form action="https://formspree.io/f/xqabpdap" method="POST">
                 <div class="input-box">
-                    <input type="text" name="name" placeholder="Full Name" required>
-                    <input type="email" name="email" placeholder="Email Address" required>
+                    <input type="text" name="name" placeholder="Full Name" aria-label="Full Name" required>
+                    <input type="email" name="email" placeholder="Email Address" aria-label="Email Address" required>
                 </div>
                 <div class="input-box">
-                    <input type="text" name="subject" placeholder="Subject" required>
+                    <input type="text" name="subject" placeholder="Subject" aria-label="Subject" required>
                 </div>
-                <textarea name="message" cols="30" rows="10" placeholder="Your Message" required></textarea>
+                <textarea name="message" cols="30" rows="10" placeholder="Your Message" aria-label="Your Message" required></textarea>
                 <input type="submit" value="Send Message" class="btn">
             </form>
         </div>
     </section>
 
-    <script>
-    // Dark mode toggle
-    const lightTheme = document.getElementById('light-theme');
-    const darkTheme = document.getElementById('dark-theme');
-    
-    // Check for saved theme preference
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'light') {
-        document.body.classList.remove('dark-theme');
-        lightTheme.checked = true;
-    } else {
-        document.body.classList.add('dark-theme');
-        darkTheme.checked = true;
-    }
-    
-    lightTheme.addEventListener('change', () => {
-        document.body.classList.remove('dark-theme');
-        localStorage.setItem('theme', 'light');
-    });
-    
-    darkTheme.addEventListener('change', () => {
-        document.body.classList.add('dark-theme');
-        localStorage.setItem('theme', 'dark');
-    });
-    </script>
-    <script>
-    // Typing effect for hero section
-    const words = ["Gamer", "Software Developer", "Web Developer", "AI Enthusiast", "Tech Explorer"];
-    const dynamicSpan = document.querySelector('.typing-text .dynamic');
-    let wordIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-    let typingSpeed = 120;
-    let pauseTime = 1200;
-
-    function typeEffect() {
-        if (!dynamicSpan) return;
-        const currentWord = words[wordIndex];
-        if (isDeleting) {
-            dynamicSpan.textContent = currentWord.substring(0, charIndex - 1);
-            charIndex--;
-            dynamicSpan.classList.remove('show-cursor');
-            if (charIndex === 0) {
-                isDeleting = false;
-                wordIndex = (wordIndex + 1) % words.length;
-                setTimeout(typeEffect, 400);
-            } else {
-                setTimeout(typeEffect, typingSpeed / 2);
-            }
-        } else {
-            dynamicSpan.textContent = currentWord.substring(0, charIndex + 1);
-            charIndex++;
-            if (charIndex === currentWord.length) {
-                isDeleting = true;
-                dynamicSpan.classList.add('show-cursor');
-                setTimeout(typeEffect, pauseTime);
-            } else {
-                dynamicSpan.classList.remove('show-cursor');
-                setTimeout(typeEffect, typingSpeed);
-            }
-        }
-    }
-    // Start typing effect after DOM is loaded
-    document.addEventListener('DOMContentLoaded', () => {
-        if(dynamicSpan) typeEffect();
-    });
-    </script>
+    </main>
 </body>
 </html>

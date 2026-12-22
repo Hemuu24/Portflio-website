@@ -1,0 +1,6 @@
+{
+  "name": "hemanth-portfolio",
+  "private": true,
+  "scripts": { "build": "node build.mjs" },
+  "engines": { "node": "22.x" }
+}
