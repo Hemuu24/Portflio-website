@@ -146,7 +146,6 @@ cage.append(mechanicalLayer('core-cage', `
   <circle cx="300" cy="300" r="107" stroke="#c0faff" stroke-width="2" stroke-dasharray="47 65"/>
   ${Array.from({ length: 3 }, (_, index) => `<path d="M276 199L300 213L324 199" stroke="#9bd4dd" stroke-width="4" transform="rotate(${index * 120} 300 300)"/>`).join('')}`));
 assembly.append(gears, cage);
-document.querySelector('.reactor use[href="#coil"]').parentElement.classList.add('coil-carousel');
 
 const motionButton = document.createElement('button');
 motionButton.type = 'button';
