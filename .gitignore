@@ -1,4 +1,6 @@
-.vercel
-.env*
-dist/
 node_modules/
+dist/
+.vercel/
+.DS_Store
+qa/
+.env*

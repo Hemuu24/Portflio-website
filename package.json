@@ -1,6 +1,12 @@
 {
   "name": "hemanth-portfolio",
+  "version": "1.0.0",
   "private": true,
-  "scripts": { "build": "node build.mjs" },
-  "engines": { "node": "22.x" }
+  "description": "Hemanth Narayana Gangula's personal portfolio",
+  "scripts": {
+    "dev": "node server.mjs",
+    "build": "node build.mjs",
+    "start": "node server.mjs"
+  },
+  "engines": { "node": ">=20" }
 }
