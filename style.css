@@ -186,7 +186,9 @@ footer .back-top { font-size: 13px; min-height: 44px; display: inline-flex; alig
 .gear-plane { transform: translateZ(30px); filter: drop-shadow(0 5px 1px #02070bcc); }
 .linkage-plane { transform: translateZ(49px); filter: drop-shadow(2px 7px 2px #000b); }
 .core-plane { transform: translateZ(65px); filter: drop-shadow(0 0 5px #61e0ec55); }
-.drive-gear, .counter-gear, .core-cage, .coil-carousel { transform-origin: 300px 300px; }
+.mechanical-layer { position: absolute; inset: 0; }
+.mechanical-layer svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.coil-carousel { transform-origin: 300px 300px; }
 .drive-gear { animation: rotate 36s linear infinite; }
 .counter-gear { animation: rotate 24s linear infinite reverse; }
 .coil-carousel { animation: rotate 48s linear infinite; }
